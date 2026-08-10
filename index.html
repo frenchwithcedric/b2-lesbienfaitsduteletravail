@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>French with Cedric - Les bienfaits du télétravail</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#1B3A5C',
+              coral: '#D85A30',
+              sage: '#8C9A8B',
+              cream: '#F7F3EC',
+              darknavy: '#102338',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F3EC;
+      color: #102338;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .tab-active {
+      background-color: #1B3A5C !important;
+      color: #FFFFFF !important;
+      border-bottom: 3px solid #D85A30;
+    }
+
+    .subgame-active {
+      background-color: #1B3A5C !important;
+      color: #FFFFFF !important;
+    }
+
+    .vocab-highlight {
+      background-color: #D85A30;
+      color: #FFFFFF;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      height: 6px;
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F3EC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8C9A8B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1B3A5C;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-brand-coral selection:text-white">
+
+  <!-- HEADER -->
+  <header class="bg-brand-navy text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        
+        <!-- Left: Brand Title & Subtitle -->
+        <div class="flex items-center gap-3 text-center md:text-left">
+          <div>
+            <div class="flex items-center gap-2 justify-center md:justify-start">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">French with Cedric</h1>
+              <span class="bg-brand-sage text-brand-darknavy text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">B2</span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-200 font-medium">Je comprends une vidéo : Les bienfaits du télétravail</p>
+          </div>
+        </div>
+
+        <!-- Right: Score Tracker & Progress Bar -->
+        <div class="flex items-center gap-4 bg-brand-darknavy/60 px-4 py-2.5 rounded-xl border border-brand-sage/30 w-full md:w-auto justify-between md:justify-end">
+          <div class="flex flex-col items-end">
+            <span class="text-xs font-semibold text-brand-sage uppercase tracking-wider">Score Global</span>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-trophy text-amber-400 text-lg"></i>
+              <span id="global-score" class="text-xl font-bold text-white">0 / 100</span>
+            </div>
+          </div>
+          <div class="w-24 sm:w-32 bg-gray-700 h-3 rounded-full overflow-hidden border border-gray-600">
+            <div id="score-bar" class="bg-brand-coral h-full transition-all duration-500 ease-out" style="width: 0%"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+
+    <!-- NAVIGATION TABS -->
+    <nav class="flex flex-nowrap gap-2 mb-6 bg-white p-2 rounded-2xl shadow-sm border border-gray-200 overflow-x-auto">
+      <button onclick="switchMainTab('tab-video')" id="btn-tab-video" class="tab-btn tab-active flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 flex-1 min-w-[150px] justify-center text-gray-700 hover:bg-gray-100 whitespace-nowrap">
+        <i class="fa-solid fa-circle-play text-brand-coral"></i>
+        <span>1. Vidéo</span>
+      </button>
+      
+      <button onclick="switchMainTab('tab-dialogue')" id="btn-tab-dialogue" class="tab-btn flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 flex-1 min-w-[150px] justify-center text-gray-700 hover:bg-gray-100 whitespace-nowrap">
+        <i class="fa-solid fa-file-lines text-brand-sage"></i>
+        <span>2. Dialogue</span>
+      </button>
+
+      <button onclick="switchMainTab('tab-questionnaire')" id="btn-tab-questionnaire" class="tab-btn flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 flex-1 min-w-[170px] justify-center text-gray-700 hover:bg-gray-100 whitespace-nowrap">
+        <i class="fa-solid fa-clipboard-question text-brand-coral"></i>
+        <span>3. Compréhension</span>
+      </button>
+
+      <button onclick="switchMainTab('tab-jeux')" id="btn-tab-jeux" class="tab-btn flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 flex-1 min-w-[190px] justify-center text-gray-700 hover:bg-gray-100 whitespace-nowrap">
+        <i class="fa-solid fa-gamepad text-brand-sage"></i>
+        <span>4. Jeux & Vocabulaire</span>
+      </button>
+
+      <button onclick="switchMainTab('tab-debat')" id="btn-tab-debat" class="tab-btn flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 flex-1 min-w-[170px] justify-center text-gray-700 hover:bg-gray-100 whitespace-nowrap">
+        <i class="fa-solid fa-comments text-brand-coral"></i>
+        <span>5. Aller plus loin</span>
+      </button>
+    </nav>
+
+    <!-- CONTENT SECTIONS -->
+
+    <!-- ==================== TAB 1: VIDEO ==================== -->
+    <section id="tab-video" class="main-tab-content block">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200">
+        
+        <!-- Header section -->
+        <div class="mb-6 border-b border-gray-100 pb-4">
+          <div class="flex items-center gap-3 mb-2">
+            <i class="fa-solid fa-video text-2xl text-brand-coral"></i>
+            <h2 class="text-2xl font-bold text-brand-navy">Visionnage de la vidéo</h2>
+          </div>
+          <p class="text-sm sm:text-base text-gray-600 font-medium">Regarde attentivement la vidéo ci-dessous et découvre les points positifs du télétravail selon cette économiste.</p>
+        </div>
+
+        <!-- Video Frame -->
+        <div class="relative w-full overflow-hidden rounded-2xl shadow-lg bg-black aspect-video mb-6">
+          <iframe 
+            class="absolute top-0 left-0 w-full h-full" 
+            src="https://www.youtube.com/embed/2T50GPDpKlI" 
+            title="Les bienfaits du télétravail" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <!-- Action Links & Next Step Button -->
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-2">
+          <a href="https://youtu.be/2T50GPDpKlI?si=9M7i6OIqgOw8anOq" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-brand-coral hover:text-brand-navy font-semibold text-sm transition-colors">
+            <i class="fa-brands fa-youtube text-lg"></i>
+            <span>Ouvrir la vidéo directement sur YouTube</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+          </a>
+
+          <button onclick="switchMainTab('tab-dialogue')" class="w-full sm:w-auto bg-brand-coral hover:bg-brand-navy text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2">
+            <span>Lire le dialogue de la vidéo</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DIALOGUE ==================== -->
+    <section id="tab-dialogue" class="main-tab-content hidden">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200">
+        
+        <!-- Header section -->
+        <div class="mb-6 border-b border-gray-100 pb-4 flex flex-col md:flex-row justify-between md:items-center gap-4">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <i class="fa-solid fa-quote-left text-2xl text-brand-sage"></i>
+              <h2 class="text-2xl font-bold text-brand-navy">Retranscription de la vidéo</h2>
+            </div>
+            <p class="text-sm sm:text-base text-gray-600 font-medium">Lisez la retranscription audio intégrale et repérez les termes clés du vocabulaire.</p>
+          </div>
+
+          <!-- Highlight Toggle Button -->
+          <button onclick="toggleHighlighting()" id="btn-toggle-highlight" class="inline-flex items-center justify-center gap-2 bg-brand-sage/20 hover:bg-brand-sage text-brand-darknavy font-bold py-2.5 px-4 rounded-xl border border-brand-sage/40 transition-all text-sm shadow-sm">
+            <i class="fa-solid fa-highlighter text-brand-coral"></i>
+            <span id="highlight-btn-text">Surligner le vocabulaire clé</span>
+          </button>
+        </div>
+
+        <!-- Transcript Content Boxes -->
+        <div class="space-y-6 text-gray-800 leading-relaxed text-base sm:text-lg" id="transcript-container">
+          
+          <div class="p-5 rounded-2xl bg-brand-cream/60 border border-brand-sage/20 shadow-sm">
+            <p>
+              <strong class="text-brand-navy font-semibold">Alexandra Roulet :</strong> La plupart des salariés valorisent la possibilité de télétravailler. Et ça tombe bien, car pour les économistes aussi, le basculement vers des formes de travail hybride suite à la pandémie est plutôt une bonne chose.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-brand-cream/60 border border-brand-sage/20 shadow-sm">
+            <p>
+              <strong class="text-brand-navy font-semibold">Alexandra Roulet :</strong> Il y a en particulier une équipe d’économistes de Stanford sous la direction de Nick Bloom qui ont beaucoup étudié la question, en faisant entre autre des enquêtes dans 34 pays situés sur tous les continents. Leur conclusion ? D’abord, les salariés apprécient la possibilité de télétravailler. Plus précisément, ils sont prêts en moyenne à renoncer à 5 % de salaire pour bénéficier de l’option de télétravailler deux ou trois jours par semaine. Cet ordre de grandeur est vrai dans tous les pays et les chiffres sont plus élevés pour les habitants des grandes villes, car l’une des raisons qui explique la valorisation du télétravail, c’est l’aversion aux longs trajets pendulaires. Du point de vue du salarié, la possibilité de télétravailler est donc un avantage.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-brand-cream/60 border border-brand-sage/20 shadow-sm">
+            <p>
+              <strong class="text-brand-navy font-semibold">Alexandra Roulet :</strong> Mais qu’en est-il du point de vue de l’employeur ? On est souvent tenté de croire que le télétravail nuit à la productivité. Pourtant, ce n’est pas ce qui ressort des enquêtes. D’une part, le temps de trajet évité est en partie passé à travailler. Donc, les journées de télétravail sont plus longues que les heures de bureau. Ensuite, il y a moins d’interruptions de la part des collègues, l’environnement est plus calme, ce qui peut être propice au travail de fond. Il y a bien sûr des effets négatifs, comme les difficultés à former les nouvelles recrues ou une moindre propension à générer collectivement des idées créatives ou innovantes lors de réunions virtuelles que lors de rencontres en chair et en os. Mais dans les modes d’organisation hybrides dans lesquels les salariés passent par exemple 3 jours au bureau et 2 jours chez eux, ça ne joue pas, car il y a quand même la possibilité de bénéficier des interactions professionnelles physiques tout en ayant des périodes plus au calme. L’effet sur la productivité du télétravail est donc zéro, ni positif ni négatif.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-brand-cream/60 border border-brand-sage/20 shadow-sm">
+            <p>
+              Enfin, les salariés sont également plus heureux et moins fatigués, car cela leur permet de mieux concilier leur vie professionnelle et leur vie personnelle. Et ça a des effets positifs sur la profitabilité des entreprises, car cela réduit le taux de démission. Or, le turnover est coûteux pour une entreprise, car il est coûteux de se séparer de quelqu’un et de recruter quelqu’un d’autre. Plusieurs entreprises ont eu peur de l'effet du télétravail et ont déclaré un retour au bureau obligatoire. Mais cela ne s’est accompagné d’aucune hausse de leur performance. Ainsi, on peut dire que globalement le travail hybride, qui concerne environ 30 % des salariés tandis que 10 % sont à 100 % en télétravail et 60 % sont à 100 % au bureau, est positif à la fois pour les salariés et pour les entreprises.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-brand-cream/60 border border-brand-sage/20 shadow-sm">
+            <p>
+              Enfin, le télétravail redessine la géographie résidentielle. Les centres-villes en pâtissent, mais les endroits plus éloignés des grands centres urbains en profitent. Et le fait de pouvoir accéder plus facilement à plus d’espace, et de pouvoir mieux prendre en charge les obligations liées aux enfants, aura d’ailleurs peut-être aussi des conséquences sur le taux de natalité. Affaire à suivre.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Next Step Button -->
+        <div class="mt-8 pt-4 border-t border-gray-100 flex justify-end">
+          <button onclick="switchMainTab('tab-questionnaire')" class="w-full sm:w-auto bg-brand-coral hover:bg-brand-navy text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2">
+            <span>Accéder au questionnaire de compréhension</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: QUESTIONNAIRE ==================== -->
+    <section id="tab-questionnaire" class="main-tab-content hidden">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200">
+        
+        <!-- Header section -->
+        <div class="mb-6 border-b border-gray-100 pb-4 flex flex-col md:flex-row justify-between md:items-center gap-4">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <i class="fa-solid fa-list-check text-2xl text-brand-coral"></i>
+              <h2 class="text-2xl font-bold text-brand-navy">Questionnaire de compréhension globale</h2>
+            </div>
+            <p class="text-sm sm:text-base text-gray-600 font-medium">Réponds aux 7 questions tirées au sort dans notre banque de questions.</p>
+          </div>
+
+          <button onclick="generateNewQuizSet()" class="inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-coral text-white font-bold py-2.5 px-4 rounded-xl shadow-md transition-all text-sm">
+            <i class="fa-solid fa-arrows-rotate"></i>
+            <span>Nouvelles questions</span>
+          </button>
+        </div>
+
+        <!-- Quiz Progress Banner -->
+        <div class="bg-brand-cream rounded-xl p-4 mb-6 flex flex-wrap justify-between items-center border border-brand-sage/30 gap-2">
+          <span class="text-sm font-semibold text-brand-navy">Progression : <span id="quiz-answered-count">0</span> / 7 répondues</span>
+          <span class="text-xs bg-brand-sage/30 text-brand-darknavy font-bold px-3 py-1 rounded-full">+5 pts par bonne réponse (Max 35 pts)</span>
+        </div>
+
+        <!-- Questions Container -->
+        <div id="quiz-questions-list" class="space-y-8">
+          <!-- Dynamically populated via JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: JEUX & VOCABULAIRE ==================== -->
+    <section id="tab-jeux" class="main-tab-content hidden">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200">
+        
+        <!-- Header section -->
+        <div class="mb-6 border-b border-gray-100 pb-4">
+          <div class="flex items-center gap-3 mb-2">
+            <i class="fa-solid fa-gamepad text-2xl text-brand-sage"></i>
+            <h2 class="text-2xl font-bold text-brand-navy">Jeux de Vocabulaire & Lexique</h2>
+          </div>
+          <p class="text-sm sm:text-base text-gray-600 font-medium">Maintiens tes compétences et teste ta maîtrise des expressions à travers nos mini-jeux dynamiques !</p>
+        </div>
+
+        <!-- Sub-tabs for Games -->
+        <div class="flex flex-nowrap gap-2 mb-8 bg-brand-cream p-1.5 rounded-xl border border-brand-sage/30 overflow-x-auto">
+          <button onclick="switchGameSubTab('game-matching')" id="subbtn-game-matching" class="subgame-tab subgame-active flex-1 min-w-[140px] py-2.5 px-3 text-xs sm:text-sm font-bold rounded-lg transition-all text-center whitespace-nowrap">
+            <i class="fa-solid fa-link mr-1.5"></i> 1. Associer Mots & Définitions
+          </button>
+          <button onclick="switchGameSubTab('game-fillblank')" id="subbtn-game-fillblank" class="subgame-tab flex-1 min-w-[140px] py-2.5 px-3 text-xs sm:text-sm font-bold rounded-lg transition-all text-center text-gray-600 hover:bg-white/50 whitespace-nowrap">
+            <i class="fa-solid fa-pen-to-square mr-1.5"></i> 2. Compléter les phrases
+          </button>
+          <button onclick="switchGameSubTab('game-truefalse')" id="subbtn-game-truefalse" class="subgame-tab flex-1 min-w-[140px] py-2.5 px-3 text-xs sm:text-sm font-bold rounded-lg transition-all text-center text-gray-600 hover:bg-white/50 whitespace-nowrap">
+            <i class="fa-solid fa-circle-check mr-1.5"></i> 3. Vrai ou Faux ?
+          </button>
+          <button onclick="switchGameSubTab('game-lexicon')" id="subbtn-game-lexicon" class="subgame-tab flex-1 min-w-[140px] py-2.5 px-3 text-xs sm:text-sm font-bold rounded-lg transition-all text-center text-gray-600 hover:bg-white/50 whitespace-nowrap">
+            <i class="fa-solid fa-book text-brand-coral mr-1.5"></i> 4. Lexique & Prononciation
+          </button>
+        </div>
+
+        <!-- GAME 1: MATCHING -->
+        <div id="game-matching" class="game-content block">
+          <div class="bg-brand-cream/50 p-6 rounded-2xl border border-brand-sage/20 mb-6">
+            <h3 class="text-lg font-bold text-brand-navy mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-object-group text-brand-coral"></i>
+              <span>Relie chaque mot à sa bonne définition</span>
+            </h3>
+            <p class="text-sm text-gray-600 mb-4">Clique d'abord sur un terme dans la colonne de gauche, puis clique sur sa définition dans la colonne de droite.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="matching-container">
+              <div class="space-y-3" id="matching-words"></div>
+              <div class="space-y-3" id="matching-defs"></div>
+            </div>
+
+            <div id="matching-feedback" class="mt-4 p-3 rounded-xl hidden text-center font-bold text-sm"></div>
+          </div>
+        </div>
+
+        <!-- GAME 2: FILL IN THE BLANK -->
+        <div id="game-fillblank" class="game-content hidden">
+          <div class="bg-brand-cream/50 p-6 rounded-2xl border border-brand-sage/20 mb-6">
+            <h3 class="text-lg font-bold text-brand-navy mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-brand-coral"></i>
+              <span>Complète les phrases avec le mot adéquat</span>
+            </h3>
+            <p class="text-sm text-gray-600 mb-6">Sélectionne le terme correct dans la liste déroulante pour donner du sens à la phrase.</p>
+
+            <div class="space-y-6" id="fillblank-container"></div>
+          </div>
+        </div>
+
+        <!-- GAME 3: TRUE OR FALSE -->
+        <div id="game-truefalse" class="game-content hidden">
+          <div class="bg-brand-cream/50 p-6 rounded-2xl border border-brand-sage/20 mb-6">
+            <h3 class="text-lg font-bold text-brand-navy mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-vial text-brand-coral"></i>
+              <span>Vrai ou Faux : Compréhension fine en contexte</span>
+            </h3>
+            <p class="text-sm text-gray-600 mb-6">Évalue la véracité des affirmations suivantes sur le sens précis du vocabulaire.</p>
+
+            <div class="space-y-6" id="truefalse-container"></div>
+          </div>
+        </div>
+
+        <!-- GAME 4: LEXICON & PRONUNCIATION -->
+        <div id="game-lexicon" class="game-content hidden">
+          <div class="bg-brand-cream/30 p-4 sm:p-6 rounded-2xl border border-brand-sage/20">
+            <div class="mb-6">
+              <h3 class="text-lg font-bold text-brand-navy flex items-center gap-2">
+                <i class="fa-solid fa-book-bookmark text-brand-coral"></i>
+                <span>Lexique du cours & Prononciation API</span>
+              </h3>
+              <p class="text-sm text-gray-600">Consulte les 18 entrées lexicales classées par ordre alphabétique et écoute leur prononciation.</p>
+            </div>
+
+            <!-- Lexicon Table Container -->
+            <div class="overflow-x-auto rounded-xl border border-gray-200 shadow-sm bg-white">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-brand-navy text-white text-xs sm:text-sm uppercase tracking-wider">
+                    <th class="p-3.5 font-bold">Mot / Expression</th>
+                    <th class="p-3.5 font-bold hidden md:table-cell">Phonétique (API)</th>
+                    <th class="p-3.5 font-bold text-center">Écouter</th>
+                    <th class="p-3.5 font-bold">Définition claire & facile</th>
+                  </tr>
+                </thead>
+                <tbody id="lexicon-table-body" class="divide-y divide-gray-200 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAMIFICATION / LEADERBOARD END CARD -->
+        <div class="mt-8 p-6 bg-gradient-to-r from-brand-navy to-brand-darknavy text-white rounded-2xl shadow-lg border border-brand-sage/40 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center md:text-left">
+            <h4 class="text-xl font-bold flex items-center justify-center md:justify-start gap-2">
+              <i class="fa-solid fa-award text-amber-400 text-2xl"></i>
+              <span>Enregistre ton score au Classement FLE !</span>
+            </h4>
+            <p class="text-xs sm:text-sm text-gray-200">Inscris ton prénom pour figurer dans le tableau des champions.</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+            <input type="text" id="player-name" placeholder="Entre ton prénom..." class="px-4 py-2.5 rounded-xl text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-brand-coral w-full sm:w-60 text-sm">
+            <button onclick="saveLeaderboardScore()" class="w-full sm:w-auto bg-brand-coral hover:bg-amber-600 text-white font-bold px-5 py-2.5 rounded-xl shadow transition-all text-sm whitespace-nowrap">
+              Enregistrer
+            </button>
+          </div>
+        </div>
+
+        <!-- LEADERBOARD TABLE -->
+        <div id="leaderboard-section" class="mt-6 bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+          <h4 class="text-md font-bold text-brand-navy mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-list-ol text-brand-coral"></i>
+            <span>Tableau des meilleurs scores enregistrés</span>
+          </h4>
+          <div id="leaderboard-list" class="space-y-2 text-sm"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DEBAT & REFLEXION ==================== -->
+    <section id="tab-debat" class="main-tab-content hidden">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200">
+        
+        <!-- Header section -->
+        <div class="mb-6 border-b border-gray-100 pb-4">
+          <div class="flex items-center gap-3 mb-2">
+            <i class="fa-solid fa-comments text-2xl text-brand-coral"></i>
+            <h2 class="text-2xl font-bold text-brand-navy">5. Aller plus loin</h2>
+          </div>
+        </div>
+
+        <!-- Reflection Card Container -->
+        <div class="bg-brand-cream rounded-2xl p-6 sm:p-8 border border-brand-sage/30 shadow-sm space-y-6">
+          <div class="border-b border-brand-sage/20 pb-4">
+            <h3 class="text-xl font-extrabold text-brand-navy mb-2">Activité d'expression & réflexion</h3>
+            <p class="text-brand-coral font-bold text-base">Réponds aux questions dans les commentaires pour nous partager ton expérience !</p>
+          </div>
+
+          <ol class="space-y-4 text-gray-800 text-base sm:text-lg font-medium leading-relaxed list-none pl-0">
+            <li class="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm">1</span>
+              <span>Dans le cadre de ta profession, pratiques-tu le télétravail ? Aimes-tu en faire dans ton activité professionnelle ?</span>
+            </li>
+
+            <li class="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm">2</span>
+              <span>Penses-tu que toutes les professions peuvent faire du télétravail ? Pourquoi ?</span>
+            </li>
+
+            <li class="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm">3</span>
+              <span>Selon toi, quels sont les avantages et les inconvénients du télétravail ?</span>
+            </li>
+
+            <li class="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm">4</span>
+              <span>Les politiques actuelles devraient-elles favoriser le télétravail au lieu du travail en présentiel ? Pourquoi ?</span>
+            </li>
+
+            <li class="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm">5</span>
+              <span>En quoi le télétravail révolutionne le rapport au travail ? Explique ton opinion à l'aide d'exemples concrets, personnels et développés.</span>
+            </li>
+
+            <li class="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm">6</span>
+              <span>Penses-tu que le télétravail est un bon compromis pour concilier vie privée et vie professionnelle ? Explique ton point de vue à l'aide d'arguments concrets, personnels et développés.</span>
+            </li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-darknavy text-white py-4 mt-10 border-t border-brand-sage/20 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="text-gray-300 font-medium">
+        © French with Cédric - Tous droits réservés.
+      </div>
+      <div class="bg-brand-navy px-3 py-1 rounded-full text-brand-sage border border-brand-sage/30 font-semibold">
+        Activité pour allophone - B2
+      </div>
+    </div>
+  </footer>
+
+  <!-- CUSTOM MODAL NOTIFICATION -->
+  <div id="custom-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border border-gray-200 transform transition-all">
+      <div id="modal-icon" class="w-12 h-12 rounded-full mx-auto flex items-center justify-center text-2xl mb-4"></div>
+      <h3 id="modal-title" class="text-xl font-bold text-brand-navy mb-2"></h3>
+      <p id="modal-body" class="text-sm text-gray-600 mb-6"></p>
+      <button onclick="closeModal()" class="w-full bg-brand-navy hover:bg-brand-coral text-white font-bold py-2.5 rounded-xl transition-all">
+        Compris !
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    
+    // --- LEXICON DATA BANK (18 Items) ---
+    const LEXICON = [
+      { word: "Concilier vie professionnelle et vie personnelle", api: "/kɔ̃.si.lje vi pʁɔ.fe.sjɔ.nɛl e vi pɛʁ.sɔ.nɛl/", def: "Trouver un équilibre harmonieux entre ses impératifs de travail et sa vie privée." },
+      { word: "Être propice à quelque chose", api: "/ɛtʁ pʁɔ.pis a kɛl.kə ʃoz/", def: "Créer des conditions favorables à la réalisation de quelque chose." },
+      { word: "Le taux de quelque chose", api: "/lə to də kɛl.kə ʃoz/", def: "La proportion, la fréquence ou le pourcentage de mesure d'un phénomène." },
+      { word: "Le télétravail", api: "/lə te.le.tʁa.vaj/", def: "Forme d'organisation du travail effectuée à distance grâce aux outils télécoms." },
+      { word: "Nuire à quelque chose", api: "/nɥiʁ a kɛl.kə ʃoz/", def: "Faire du tort, causer des dommages ou avoir un effet négatif sur quelque chose." },
+      { word: "Pâtir de quelque chose", api: "/pa.tiʁ də kɛl.kə ʃoz/", def: "Souffrir, subir des désavantages ou des conséquences négatives." },
+      { word: "Prendre en charge quelque chose", api: "/pʁɑ̃dʁ ɑ̃ ʃaʁʒ kɛl.kə ʃoz/", def: "S'occuper de gérer, d'assumer financièrement ou logistiquement une tâche." },
+      { word: "Ressortir des enquêtes", api: "/ʁə.sɔʁ.tiʁ de zɑ̃.kɛt/", def: "Être mis en évidence ou constituer le résultat clair des études et sondages." },
+      { word: "Télétravailler", api: "/te.le.tʁa.va.je/", def: "Exercer son activité professionnelle hors des locaux de l'entreprise." },
+      { word: "Un salarié", api: "/œ̃ sa.la.ʁje/", def: "Personne liée à un employeur par un contrat de travail en échange d'un salaire." },
+      { word: "Un travail de fond", api: "/œ̃ tʁa.vaj də fɔ̃/", def: "Un travail intellectuel approfondi qui nécessite du calme et une longue concentration." },
+      { word: "Un travail hybride", api: "/œ̃ tʁa.vaj i.bʁid/", def: "Organisation alternant des jours de travail au bureau et des jours à domicile." },
+      { word: "Une aversion", api: "/yn a.vɛʁ.sjɔ̃/", def: "Une répugnance forte, une antipathie ou un rejet marqué envers quelque chose." },
+      { word: "Une démission", api: "/yn de.mi.sjɔ̃/", def: "L'acte par lequel un salarié choisit de rompre lui-même son contrat de travail." },
+      { word: "Une productivité", api: "/yn pʁɔ.dyk.ti.vi.te/", def: "Rapport entre la quantité produite et les moyens ou le temps nécessaires pour l'obtenir." },
+      { word: "Une profitabilité", api: "/yn pʁɔ.fi.ta.bi.li.te/", def: "Capacité d'une activité ou entreprise à générer des gains financiers ou bénéfices." },
+      { word: "Une réunion virtuelle", api: "/yn ʁe.y.njɔ̃ viʁ.tɥɛl/", def: "Une rencontre professionnelle organisée à distance via la visioconférence." },
+      { word: "Valoriser", api: "/va.lɔ.ʁi.ze/", def: "Accorder de la valeur, estimer hautement ou mettre en avant un avantage." }
+    ];
+
+    LEXICON.sort((a, b) => a.word.localeCompare(b.word, 'fr', { sensitivity: 'base' }));
+
+    const ALL_QUESTIONS = [
+      {
+        question: "Selon la vidéo, comment les économistes perçoivent-ils le passage à un modèle de travail hybride après la pandémie ?",
+        options: [
+          "Comme une contrainte économique inévitable.",
+          "Comme une évolution plutôt favorable.",
+          "Comme une baisse de l'activité économique.",
+          "Comme un phénomène passager sans réel impact."
+        ],
+        correct: 1,
+        corrige: "La vidéo précise que le basculement vers le travail hybride est plutôt une bonne chose pour les économistes."
+      },
+      {
+        question: "Les enquêtes menées par l'équipe de Stanford ont été réalisées uniquement dans les pays d'Europe et d'Amérique du Nord.",
+        options: ["Vrai", "Faux"],
+        correct: 1,
+        corrige: "L'enquête a été menée dans 34 pays situés sur tous les continents."
+      },
+      {
+        question: "À quel sacrifice financier un salarié est-il prêt en moyenne pour télétravailler 2 ou 3 jours par semaine ?",
+        options: [
+          "À renoncer à 5 % de son salaire.",
+          "À accepter une réduction d'heures payées de 5 %.",
+          "À financer 5 % de son équipement de travail à domicile.",
+          "À renoncer à plus de 5 % de sa rémunération annuelle."
+        ],
+        correct: 0,
+        corrige: "Les salariés sont prêts à renoncer en moyenne à 5 % de leur salaire pour télétravailler 2 à 3 jours par semaine."
+      },
+      {
+        question: "Pourquoi les habitants des grandes villes accordent-ils une valeur supérieure au télétravail ?",
+        options: [
+          "Parce que le coût de la vie y est plus élevé.",
+          "Parce qu'ils cherchent à éviter les longs trajets.",
+          "Parce que les transports en commun y sont plus coûteux.",
+          "Parce qu'ils passent peu de temps dans les transports."
+        ],
+        correct: 1,
+        corrige: "L'une des raisons principales est l'aversion pour les longs trajets pendulaires (domicile-travail)."
+      },
+      {
+        question: "Que font en partie les salariés du temps de trajet qu'ils économisent lorsqu'ils télétravaillent ?",
+        options: [
+          "Ils le consacrent à la lecture des emails.",
+          "Ils l'utilisent en partie pour travailler.",
+          "Ils le passent à se reposer avant les réunions virtuelles.",
+          "Ils le récupèrent sous forme de congés payés."
+        ],
+        correct: 1,
+        corrige: "Une partie du temps de trajet économisé est consacrée au travail."
+      },
+      {
+        question: "D'après les enquêtes, les journées en télétravail sont en moyenne plus courtes que les heures passées au bureau.",
+        options: ["Vrai", "Faux"],
+        correct: 1,
+        corrige: "Les journées de télétravail sont au contraire plus longues que les heures au bureau."
+      },
+      {
+        question: "Quel facteur favorise le « travail de fond » lors des journées à domicile ?",
+        options: [
+          "La flexibilité totale des horaires.",
+          "L'absence de réunions d'équipe.",
+          "Moins d'interruptions par les collègues.",
+          "L'obligation d'interagir avec les collègues."
+        ],
+        correct: 2,
+        corrige: "Le calme et l'absence d'interruption par les collègues favorisent le travail de fond."
+      },
+      {
+        question: "Quels sont deux des inconvénients du télétravail mentionnés dans le reportage ?",
+        options: [
+          "L'augmentation des dépenses logistiques et le désintéressement des salariés.",
+          "La difficulté à former les recrues et la moindre émergence d'idées créatives collectives.",
+          "Le risque d'isolement social et la hausse des démissions.",
+          "Le manque de sécurité des données et les problèmes de communication entre collègues."
+        ],
+        correct: 1,
+        corrige: "La vidéo cite la difficulté à former les nouvelles recrues et la moindre créativité collective en réunion virtuelle."
+      },
+      {
+        question: "Selon la vidéo, pourquoi le modèle d'organisation hybride permet-il de neutraliser ces inconvénients ?",
+        options: [
+          "Parce qu'il impose plus de discipline aux employés.",
+          "Parce qu'il préserve les interactions physiques tout en offrant des temps de calme.",
+          "Parce qu'il oblige à former les équipes exclusivement sur le lieu de travail.",
+          "Parce qu'il permet d'alterner les équipes au sein du bâtiment."
+        ],
+        correct: 1,
+        corrige: "L'organisation hybride combine les interactions physiques (au bureau) et les périodes au calme (à la maison)."
+      },
+      {
+        question: "Au final, quel est l'effet net du télétravail sur la productivité selon les études ?",
+        options: [
+          "Nettement positif.",
+          "Légèrement négatif.",
+          "Neutre (ni positif ni négatif).",
+          "Variable selon la taille de l'entreprise."
+        ],
+        correct: 2,
+        corrige: "L'effet global du télétravail sur la productivité est neutre (effet zéro)."
+      },
+      {
+        question: "Quel sentiment ou état d'esprit éprouvent les salariés en télétravail d'après le document ?",
+        options: [
+          "Ils sont plus anxieux mais plus efficaces.",
+          "Ils sont plus contents et moins fatigués.",
+          "Ils se sentent déconnectés de leur entreprise.",
+          "Ils sont plus exigeants envers leur direction."
+        ],
+        correct: 1,
+        corrige: "Les salariés se déclarent plus heureux et moins fatigués."
+      },
+      {
+        question: "Comment l'amélioration du bien-être des salariés influe-t-elle sur la profitabilité des entreprises ?",
+        options: [
+          "En diminuant la quantités de travail des salariés.",
+          "En réduisant le taux de démission des salariés.",
+          "En permettant à l'entreprise de baisser les salaires à l'embauche.",
+          "En augmentant le nombre d'heures supplémentaires rémunérées."
+        ],
+        correct: 1,
+        corrige: "La hausse du bien-être réduit le taux de démission, ce qui accroît la profitabilité."
+      },
+      {
+        question: "Les entreprises qui ont imposé un retour obligatoire au bureau ont constaté une hausse immédiate de leur performance.",
+        options: ["Vrai", "Faux"],
+        correct: 1,
+        corrige: "La déclaration de retour obligatoire au bureau ne s'est pas du tout accompagnée d'une hausse de performance."
+      },
+      {
+        question: "Quelle proportion de salariés travaillent à 100 % au bureau ?",
+        options: ["1 sur 10", "Trois sur 10", "6 sur 10", "7 sur 10"],
+        correct: 2,
+        corrige: "60 % des salariés sont à 100 % au bureau."
+      },
+      {
+        question: "Quel impact le télétravail a-t-il sur la géographie résidentielle ?",
+        options: [
+          "Il attire davantage d'habitants vers les centres-villes des métropoles.",
+          "Il vide complètement les périphéries au profit des zones rurales très isolées.",
+          "Il défavorise les centres-villes au profit de zones plus éloignées des grands centres urbains.",
+          "Il n'a aucun effet mesurable sur la répartition de la population."
+        ],
+        correct: 2,
+        corrige: "Les centres-villes en pâtissent tandis que les lieux plus éloignés des grands centres urbains en profitent."
+      },
+      {
+        question: "Quelle conséquence démographique potentielle est évoquée à la fin de la vidéo ?",
+        options: [
+          "Une conséquence sur la totalité de la productivité.",
+          "Un impact possible sur le taux de naissance.",
+          "Une augmentation de bien-être pour les salariés.",
+          "Un vieillissement accéléré de la population urbaine."
+        ],
+        correct: 1,
+        corrige: "Une meilleure prise en charge des contraintes familiales et plus d'espace pourraient influer positivement sur la natalité."
+      },
+      {
+        question: "En synthétisant l'ensemble des arguments développés dans le reportage, quelle est la conclusion générale sur le travail hybride ?",
+        options: [
+          "C'est un compromis temporaire avant un retour généralisé au bureau.",
+          "C'est un modèle avantageux aussi bien pour les salariés que pour les entreprises.",
+          "C'est une solution rentable uniquement pour les grands groupes internationaux.",
+          "C'est un système qui favorise les salariés au détriment des profits des entreprises."
+        ],
+        correct: 1,
+        corrige: "Le bilan global indique que le modèle hybride est positif à la fois pour les salariés et pour les entreprises."
+      }
+    ];
+
+    const MATCHING_DATA = [
+      { id: 1, word: "Un travail hybride", def: "Organisation alternant présence au bureau et jours de travail à domicile." },
+      { id: 2, word: "Une réunion virtuelle", def: "Rencontre professionnelle organisée à distance par visioconférence." },
+      { id: 3, word: "Une démission", def: "Acte par lequel un salarié rompt lui-même son contrat de travail." },
+      { id: 4, word: "Une profitabilité", def: "Capacité d'une entreprise à générer des bénéfices financiers." },
+      { id: 5, word: "Une productivité", def: "Rapport entre la quantité produite et les moyens ou le temps nécessaires." }
+    ];
+
+    const FILLBLANK_DATA = [
+      {
+        id: 1,
+        prefix: "Certains salariés préfèrent ",
+        targetWord: "télétravailler",
+        suffix: " deux à trois jours par semaine pour éviter les embouteillages.",
+        options: ["télétravailler", "démissionner", "valoriser", "pâtir"]
+      },
+      {
+        id: 2,
+        prefix: "Les centres-villes peuvent ",
+        targetWord: "pâtir",
+        suffix: " de la baisse de fréquentation causée par le travail à distance.",
+        options: ["nuire", "pâtir", "concilier", "bénéficier"]
+      },
+      {
+        id: 3,
+        prefix: "Un environnement calme chez soi est ",
+        targetWord: "propice",
+        suffix: " à la réalisation d'un travail de fond efficace.",
+        options: ["propice", "aversion", "coûteux", "hybride"]
+      },
+      {
+        id: 4,
+        prefix: "Contrairement aux idées reçues, le télétravail ne vient pas ",
+        targetWord: "nuire",
+        suffix: " à la productivité des salariés.",
+        options: ["nuire", "concilier", "valoriser", "recruter"]
+      },
+      {
+        id: 5,
+        prefix: "Le travail à distance aide les employés à mieux ",
+        targetWord: "concilier",
+        suffix: " leur vie professionnelle et leur vie personnelle.",
+        options: ["concilier", "démissionner", "nuire", "pâtir"]
+      }
+    ];
+
+    const TRUE_FALSE_DATA = [
+      {
+        num: 1,
+        statement: "L'aversion aux trajets pendulaires signifie qu'on adore passer du temps dans les transports pour aller au travail.",
+        correct: false,
+        explanation: "Faux ! L'aversion désigne un rejet ou une forte antipathie envers les longs trajets."
+      },
+      {
+        num: 2,
+        statement: "Un taux de démission élevé dans une entreprise est un indicateur négatif qui entraîne des coûts importants.",
+        correct: true,
+        explanation: "Vrai ! La démission d'un salarié oblige l'entreprise à recruter et former une nouvelle personne, ce qui est très coûteux."
+      },
+      {
+        num: 3,
+        statement: "Un salarié désigne le patron de l'entreprise qui fixe les conditions de travail.",
+        correct: false,
+        explanation: "Faux ! Le salarié est l'employé lié par un contrat de travail à l'employeur."
+      },
+      {
+        num: 4,
+        statement: "Un travail de fond nécessite une grande concentration et bénéficie du calme sans interruption.",
+        correct: true,
+        explanation: "Vrai ! C'est un travail intellectuel approfondi rendu plus facile à la maison grâce au calme."
+      }
+    ];
+
+    let scoreTracker = {
+      quiz: 0,
+      matching: 0,
+      fillblank: 0,
+      truefalse: 0
+    };
+
+    let isHighlighted = false;
+    let currentQuizSet = [];
+    let selectedWordIndex = null;
+    let selectedDefIndex = null;
+    let matchingScore = 0;
+    let fillblankAnswers = {};
+    let truefalseAnswers = {};
+
+    function switchMainTab(tabId) {
+      document.querySelectorAll('.main-tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.main-tab-content').forEach(el => el.classList.remove('block'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('tab-active'));
+
+      const targetTab = document.getElementById(tabId);
+      const targetBtn = document.getElementById('btn-' + tabId);
+
+      if (targetTab) {
+        targetTab.classList.remove('hidden');
+        targetTab.classList.add('block');
+      }
+      if (targetBtn) {
+        targetBtn.classList.add('tab-active');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchGameSubTab(gameId) {
+      document.querySelectorAll('.game-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.game-content').forEach(el => el.classList.remove('block'));
+      document.querySelectorAll('.subgame-tab').forEach(btn => btn.classList.remove('subgame-active'));
+
+      const targetGame = document.getElementById(gameId);
+      const targetBtn = document.getElementById('subbtn-' + gameId);
+
+      if (targetGame) {
+        targetGame.classList.remove('hidden');
+        targetGame.classList.add('block');
+      }
+      if (targetBtn) {
+        targetBtn.classList.add('subgame-active');
+      }
+    }
+
+    function toggleHighlighting() {
+      const container = document.getElementById('transcript-container');
+      const btnText = document.getElementById('highlight-btn-text');
+
+      if (!container) return;
+
+      if (!isHighlighted) {
+        // Expressions et termes correspondant exactement aux 18 notions du lexique dans le texte
+        const patterns = [
+          "concilier (?:leur|sa|la)?\\s*vie professionnelle et (?:leur|sa|la)?\\s*vie personnelle",
+          "ressort des enquêtes",
+          "prendre en charge",
+          "réunions virtuelles|réunion virtuelle",
+          "travail de fond",
+          "travail hybride",
+          "taux de",
+          "télétravailler",
+          "télétravail",
+          "productivité",
+          "profitabilité",
+          "valorisent|valorisation|valoriser",
+          "pâtissent|pâtir",
+          "démission",
+          "aversion",
+          "salariés|salarié",
+          "propice",
+          "nuit à|nuit"
+        ];
+
+        // Délimiteurs gérant les caractères accentués français (é, è, à, etc.)
+        const regex = new RegExp(`(?<![a-zA-Zà-ÿÀ-Ÿ0-9_])(${patterns.join('|')})(?![a-zA-Zà-ÿÀ-Ÿ0-9_])`, 'gi');
+
+        function highlightNode(node) {
+          if (node.nodeType === 3) {
+            let text = node.nodeValue;
+            if (regex.test(text)) {
+              regex.lastIndex = 0;
+              const span = document.createElement('span');
+              span.innerHTML = text.replace(regex, '<mark class="vocab-highlight">$1</mark>');
+              node.parentNode.replaceChild(span, node);
+            }
+          } else if (node.nodeType === 1 && node.childNodes && !node.classList.contains('vocab-highlight')) {
+            Array.from(node.childNodes).forEach(highlightNode);
+          }
+        }
+
+        Array.from(container.childNodes).forEach(highlightNode);
+        isHighlighted = true;
+        if (btnText) btnText.textContent = "Effacer le surlignage";
+      } else {
+        const marks = container.querySelectorAll('.vocab-highlight');
+        marks.forEach(mark => {
+          const textNode = document.createTextNode(mark.textContent);
+          mark.parentNode.replaceChild(textNode, mark);
+        });
+        container.normalize();
+        isHighlighted = false;
+        if (btnText) btnText.textContent = "Surligner le vocabulaire clé";
+      }
+    }
+
+    function generateNewQuizSet() {
+      scoreTracker.quiz = 0;
+      updateGlobalScore();
+
+      let indices = ALL_QUESTIONS.map((_, idx) => idx);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+
+      let selectedIndices = indices.slice(0, 7);
+      selectedIndices.sort((a, b) => a - b);
+
+      currentQuizSet = selectedIndices.map(originalIdx => {
+        let q = ALL_QUESTIONS[originalIdx];
+        let optionsObj = q.options.map((optText, optIdx) => ({
+          text: optText,
+          isCorrect: optIdx === q.correct
+        }));
+
+        for (let i = optionsObj.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [optionsObj[i], optionsObj[j]] = [optionsObj[j], optionsObj[i]];
+        }
+
+        return {
+          question: q.question,
+          options: optionsObj,
+          corrige: q.corrige,
+          answered: false,
+          userSelectedIndex: null
+        };
+      });
+
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-questions-list');
+      const answeredCountEl = document.getElementById('quiz-answered-count');
+      if (!container) return;
+
+      container.innerHTML = '';
+      let answeredCount = 0;
+
+      currentQuizSet.forEach((q, qIndex) => {
+        if (q.answered) answeredCount++;
+
+        let card = document.createElement('div');
+        card.className = "bg-brand-cream/50 p-6 rounded-2xl border border-brand-sage/30 shadow-sm space-y-4";
+
+        let qHeader = document.createElement('div');
+        qHeader.className = "flex items-start gap-3";
+        qHeader.innerHTML = `
+          <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm">${qIndex + 1}</span>
+          <h3 class="text-base sm:text-lg font-bold text-brand-navy pt-1">${q.question}</h3>
+        `;
+        card.appendChild(qHeader);
+
+        let optionsList = document.createElement('div');
+        optionsList.className = "grid grid-cols-1 gap-2.5 pt-2 pl-0 sm:pl-11";
+
+        q.options.forEach((opt, optIndex) => {
+          let optBtn = document.createElement('button');
+          optBtn.className = "w-full text-left p-3.5 rounded-xl border text-sm sm:text-base font-medium transition-all duration-200 flex items-center justify-between ";
+
+          if (!q.answered) {
+            optBtn.className += "bg-white border-gray-200 hover:border-brand-navy hover:bg-brand-cream text-gray-800";
+            optBtn.onclick = () => selectQuizAnswer(qIndex, optIndex);
+          } else {
+            optBtn.disabled = true;
+            if (opt.isCorrect) {
+              optBtn.className += "bg-emerald-100 border-emerald-500 text-emerald-900 font-bold";
+            } else if (q.userSelectedIndex === optIndex) {
+              optBtn.className += "bg-rose-100 border-rose-500 text-rose-900 font-bold";
+            } else {
+              optBtn.className += "bg-gray-50 border-gray-200 text-gray-400 opacity-60";
+            }
+          }
+
+          optBtn.innerHTML = `<span>${opt.text}</span>`;
+          if (q.answered) {
+            if (opt.isCorrect) {
+              optBtn.innerHTML += `<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>`;
+            } else if (q.userSelectedIndex === optIndex) {
+              optBtn.innerHTML += `<i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i>`;
+            }
+          }
+
+          optionsList.appendChild(optBtn);
+        });
+
+        card.appendChild(optionsList);
+
+        if (q.answered) {
+          let feedbackBox = document.createElement('div');
+          feedbackBox.className = "ml-0 sm:ml-11 p-4 rounded-xl text-sm font-medium border " +
+            (q.options[q.userSelectedIndex].isCorrect 
+              ? "bg-emerald-50 border-emerald-200 text-emerald-800" 
+              : "bg-rose-50 border-rose-200 text-rose-800");
+
+          feedbackBox.innerHTML = `
+            <div class="flex items-start gap-2">
+              <i class="fa-solid ${q.options[q.userSelectedIndex].isCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-exclamation text-rose-600'} text-base mt-0.5"></i>
+              <div>
+                <p class="font-bold mb-1">${q.options[q.userSelectedIndex].isCorrect ? 'Excellente réponse !' : 'Réponse incorrecte.'}</p>
+                <p>${q.corrige}</p>
+              </div>
+            </div>
+          `;
+          card.appendChild(feedbackBox);
+        }
+
+        container.appendChild(card);
+      });
+
+      if (answeredCountEl) answeredCountEl.textContent = answeredCount;
+    }
+
+    function selectQuizAnswer(qIndex, optIndex) {
+      let q = currentQuizSet[qIndex];
+      if (q.answered) return;
+
+      q.answered = true;
+      q.userSelectedIndex = optIndex;
+
+      if (q.options[optIndex].isCorrect) {
+        scoreTracker.quiz += 5; // 7 questions * 5 = 35 pts max
+      }
+
+      updateGlobalScore();
+      renderQuiz();
+    }
+
+    function initMatchingGame() {
+      const wordsCol = document.getElementById('matching-words');
+      const defsCol = document.getElementById('matching-defs');
+      if (!wordsCol || !defsCol) return;
+
+      wordsCol.innerHTML = '';
+      defsCol.innerHTML = '';
+
+      let shuffledWords = [...MATCHING_DATA];
+      let shuffledDefs = [...MATCHING_DATA];
+
+      shuffledWords.sort(() => Math.random() - 0.5);
+      shuffledDefs.sort(() => Math.random() - 0.5);
+
+      shuffledWords.forEach((item) => {
+        let btn = document.createElement('button');
+        btn.className = "matching-word-btn w-full p-3.5 rounded-xl border border-gray-200 bg-white font-bold text-sm text-left shadow-sm hover:border-brand-navy transition-all text-brand-navy";
+        btn.dataset.id = item.id;
+        btn.textContent = item.word;
+        btn.onclick = () => selectMatchingWord(btn, item.id);
+        wordsCol.appendChild(btn);
+      });
+
+      shuffledDefs.forEach((item) => {
+        let btn = document.createElement('button');
+        btn.className = "matching-def-btn w-full p-3.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-left shadow-sm hover:border-brand-navy transition-all text-gray-700 font-medium";
+        btn.dataset.id = item.id;
+        btn.textContent = item.def;
+        btn.onclick = () => selectMatchingDef(btn, item.id);
+        defsCol.appendChild(btn);
+      });
+
+      selectedWordIndex = null;
+      selectedDefIndex = null;
+      matchingScore = 0;
+    }
+
+    function selectMatchingWord(btn, id) {
+      if (btn.disabled) return;
+      document.querySelectorAll('.matching-word-btn').forEach(b => {
+        if (!b.disabled) b.className = "matching-word-btn w-full p-3.5 rounded-xl border border-gray-200 bg-white font-bold text-sm text-left shadow-sm hover:border-brand-navy transition-all text-brand-navy";
+      });
+      btn.className = "matching-word-btn w-full p-3.5 rounded-xl border-2 border-brand-coral bg-brand-cream font-bold text-sm text-left shadow-md text-brand-coral";
+      selectedWordIndex = { btn, id };
+      checkMatchingPair();
+    }
+
+    function selectMatchingDef(btn, id) {
+      if (btn.disabled) return;
+      document.querySelectorAll('.matching-def-btn').forEach(b => {
+        if (!b.disabled) b.className = "matching-def-btn w-full p-3.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-left shadow-sm hover:border-brand-navy transition-all text-gray-700 font-medium";
+      });
+      btn.className = "matching-def-btn w-full p-3.5 rounded-xl border-2 border-brand-coral bg-brand-cream text-xs sm:text-sm text-left shadow-md text-brand-coral font-bold";
+      selectedDefIndex = { btn, id };
+      checkMatchingPair();
+    }
+
+    function checkMatchingPair() {
+      if (selectedWordIndex && selectedDefIndex) {
+        if (selectedWordIndex.id === selectedDefIndex.id) {
+          selectedWordIndex.btn.className = "w-full p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-sm text-left text-emerald-800 opacity-80 cursor-default";
+          selectedDefIndex.btn.className = "w-full p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm text-left text-emerald-800 font-bold opacity-80 cursor-default";
+          selectedWordIndex.btn.disabled = true;
+          selectedDefIndex.btn.disabled = true;
+
+          matchingScore += 5; // 5 pairs * 5 = 25 pts max
+          scoreTracker.matching = matchingScore;
+          updateGlobalScore();
+        } else {
+          showModal("Aïe !", "Cette définition ne correspond pas au mot sélectionné. Réessaie !", false);
+          selectedWordIndex.btn.className = "matching-word-btn w-full p-3.5 rounded-xl border border-gray-200 bg-white font-bold text-sm text-left shadow-sm text-brand-navy";
+          selectedDefIndex.btn.className = "matching-def-btn w-full p-3.5 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm text-left shadow-sm text-gray-700 font-medium";
+        }
+        selectedWordIndex = null;
+        selectedDefIndex = null;
+      }
+    }
+
+    function initFillBlankGame() {
+      const container = document.getElementById('fillblank-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      FILLBLANK_DATA.forEach((item, index) => {
+        let card = document.createElement('div');
+        card.className = "p-4 sm:p-5 bg-white rounded-xl border border-gray-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4";
+
+        let textDiv = document.createElement('div');
+        textDiv.className = "text-base font-medium text-gray-800 leading-relaxed w-full sm:w-auto";
+
+        let select = document.createElement('select');
+        select.className = "mx-2 px-3 py-1.5 rounded-lg border-2 border-brand-navy bg-brand-cream text-brand-navy font-bold focus:outline-none focus:ring-2 focus:ring-brand-coral text-sm";
+        select.id = `fillblank-select-${index}`;
+        
+        let defaultOpt = document.createElement('option');
+        defaultOpt.value = "";
+        defaultOpt.textContent = "-- Choisir --";
+        select.appendChild(defaultOpt);
+
+        item.options.forEach(opt => {
+          let option = document.createElement('option');
+          option.value = opt;
+          option.textContent = opt;
+          select.appendChild(option);
+        });
+
+        select.onchange = (e) => checkFillBlank(index, e.target.value);
+
+        textDiv.append(document.createTextNode(item.prefix));
+        textDiv.appendChild(select);
+        textDiv.append(document.createTextNode(item.suffix));
+
+        let feedbackDiv = document.createElement('div');
+        feedbackDiv.id = `fillblank-feedback-${index}`;
+        feedbackDiv.className = "text-sm font-bold min-w-[120px] text-right";
+
+        card.appendChild(textDiv);
+        card.appendChild(feedbackDiv);
+        container.appendChild(card);
+      });
+    }
+
+    function checkFillBlank(index, selectedValue) {
+      const item = FILLBLANK_DATA[index];
+      const feedbackDiv = document.getElementById(`fillblank-feedback-${index}`);
+      const selectElem = document.getElementById(`fillblank-select-${index}`);
+
+      if (!selectedValue) {
+        if (feedbackDiv) feedbackDiv.innerHTML = '';
+        return;
+      }
+
+      if (selectedValue === item.targetWord) {
+        selectElem.className = "mx-2 px-3 py-1.5 rounded-lg border-2 border-emerald-500 bg-emerald-100 text-emerald-900 font-bold text-sm";
+        selectElem.disabled = true;
+        if (feedbackDiv) feedbackDiv.innerHTML = `<span class="text-emerald-600"><i class="fa-solid fa-circle-check"></i> Correct !</span>`;
+        fillblankAnswers[index] = true;
+      } else {
+        selectElem.className = "mx-2 px-3 py-1.5 rounded-lg border-2 border-rose-500 bg-rose-100 text-rose-900 font-bold text-sm";
+        if (feedbackDiv) feedbackDiv.innerHTML = `<span class="text-rose-600"><i class="fa-solid fa-circle-xmark"></i> Faux</span>`;
+        fillblankAnswers[index] = false;
+        showModal("Faux !", `Le mot "${selectedValue}" ne convient pas dans cette phrase.`, false);
+      }
+
+      let correctCount = Object.values(fillblankAnswers).filter(Boolean).length;
+      scoreTracker.fillblank = correctCount * 4; // 5 * 4 = 20 pts max
+      updateGlobalScore();
+    }
+
+    function initTrueFalseGame() {
+      const container = document.getElementById('truefalse-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      TRUE_FALSE_DATA.forEach((item, index) => {
+        let card = document.createElement('div');
+        card.className = "p-5 bg-white rounded-xl border border-gray-200 shadow-sm space-y-3";
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-brand-coral text-white font-bold text-xs flex items-center justify-center mt-0.5">${item.num}</span>
+            <p class="text-base font-semibold text-brand-navy">${item.statement}</p>
+          </div>
+          <div class="flex items-center gap-3 pl-10">
+            <button onclick="checkTrueFalse(${index}, true)" id="tf-btn-${index}-true" class="px-5 py-2 rounded-xl border border-gray-300 font-bold text-sm text-gray-700 hover:bg-brand-cream transition-all">
+              Vrai
+            </button>
+            <button onclick="checkTrueFalse(${index}, false)" id="tf-btn-${index}-false" class="px-5 py-2 rounded-xl border border-gray-300 font-bold text-sm text-gray-700 hover:bg-brand-cream transition-all">
+              Faux
+            </button>
+          </div>
+          <div id="tf-feedback-${index}" class="hidden pl-10 text-sm font-medium"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function checkTrueFalse(index, userVal) {
+      const item = TRUE_FALSE_DATA[index];
+      const trueBtn = document.getElementById(`tf-btn-${index}-true`);
+      const falseBtn = document.getElementById(`tf-btn-${index}-false`);
+      const feedback = document.getElementById(`tf-feedback-${index}`);
+
+      trueBtn.disabled = true;
+      falseBtn.disabled = true;
+
+      if (userVal === item.correct) {
+        if (userVal) trueBtn.className = "px-5 py-2 rounded-xl bg-emerald-500 text-white font-bold text-sm shadow";
+        else falseBtn.className = "px-5 py-2 rounded-xl bg-emerald-500 text-white font-bold text-sm shadow";
+
+        feedback.className = "pl-10 text-sm font-bold text-emerald-700 block bg-emerald-50 p-3 rounded-lg border border-emerald-200";
+        feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i> ${item.explanation}`;
+        truefalseAnswers[index] = true;
+      } else {
+        if (userVal) trueBtn.className = "px-5 py-2 rounded-xl bg-rose-500 text-white font-bold text-sm shadow";
+        else falseBtn.className = "px-5 py-2 rounded-xl bg-rose-500 text-white font-bold text-sm shadow";
+
+        feedback.className = "pl-10 text-sm font-bold text-rose-700 block bg-rose-50 p-3 rounded-lg border border-rose-200";
+        feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i> ${item.explanation}`;
+        truefalseAnswers[index] = false;
+      }
+
+      let correctCount = Object.values(truefalseAnswers).filter(Boolean).length;
+      scoreTracker.truefalse = correctCount * 5; // 4 * 5 = 20 pts max
+      updateGlobalScore();
+    }
+
+    function initLexiconTable() {
+      const tbody = document.getElementById('lexicon-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      LEXICON.forEach((item, idx) => {
+        let row = document.createElement('tr');
+        row.className = idx % 2 === 0 ? "bg-white hover:bg-brand-cream/40 transition-colors" : "bg-brand-cream/20 hover:bg-brand-cream/40 transition-colors";
+
+        row.innerHTML = `
+          <td class="p-3.5 font-bold text-brand-navy">${item.word}</td>
+          <td class="p-3.5 font-mono text-xs text-gray-500 hidden md:table-cell">${item.api}</td>
+          <td class="p-3.5 text-center">
+            <button onclick="speakWord('${item.word.replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-full bg-brand-cream hover:bg-brand-coral hover:text-white text-brand-navy border border-brand-sage/40 flex items-center justify-center transition-all mx-auto shadow-sm" title="Écouter la prononciation">
+              <i class="fa-solid fa-volume-high text-xs"></i>
+            </button>
+          </td>
+          <td class="p-3.5 text-gray-700 leading-snug">${item.def}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function speakWord(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        let utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'fr-FR';
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+      } else {
+        showModal("Information", "La synthèse vocale n'est pas supportée sur ce navigateur.", false);
+      }
+    }
+
+    function updateGlobalScore() {
+      let total = scoreTracker.quiz + scoreTracker.matching + scoreTracker.fillblank + scoreTracker.truefalse;
+      total = Math.min(100, Math.max(0, total));
+
+      const scoreEl = document.getElementById('global-score');
+      const barEl = document.getElementById('score-bar');
+
+      if (scoreEl) scoreEl.textContent = `${total} / 100`;
+      if (barEl) barEl.style.width = `${total}%`;
+    }
+
+    function saveLeaderboardScore() {
+      const nameInput = document.getElementById('player-name');
+      if (!nameInput) return;
+
+      const name = nameInput.value.trim();
+      if (!name) {
+        showModal("Attention", "Veuillez entrer votre prénom avant d'enregistrer.", false);
+        return;
+      }
+
+      let total = scoreTracker.quiz + scoreTracker.matching + scoreTracker.fillblank + scoreTracker.truefalse;
+
+      let leaderboard = JSON.parse(localStorage.getItem('fle_leaderboard') || '[]');
+      leaderboard.push({ name: name, score: total, date: new Date().toLocaleDateString('fr-FR') });
+      leaderboard.sort((a, b) => b.score - a.score);
+      leaderboard = leaderboard.slice(0, 5);
+
+      localStorage.setItem('fle_leaderboard', JSON.stringify(leaderboard));
+      nameInput.value = '';
+      showModal("Bravo !", "Ton score a été enregistré avec succès au classement !", true);
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const container = document.getElementById('leaderboard-list');
+      if (!container) return;
+
+      let leaderboard = JSON.parse(localStorage.getItem('fle_leaderboard') || '[]');
+      if (leaderboard.length === 0) {
+        container.innerHTML = `<p class="text-xs text-gray-500 italic">Aucun score enregistré pour le moment. Sois le premier !</p>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      leaderboard.forEach((entry, idx) => {
+        let item = document.createElement('div');
+        item.className = "flex justify-between items-center p-2.5 rounded-lg bg-brand-cream border border-brand-sage/20 font-medium text-xs sm:text-sm";
+        item.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-brand-navy text-white font-bold flex items-center justify-center text-xs">${idx + 1}</span>
+            <span class="font-bold text-brand-navy">${entry.name}</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-xs text-gray-500">${entry.date}</span>
+            <span class="font-extrabold text-brand-coral">${entry.score} pts</span>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function showModal(title, body, isSuccess) {
+      const modal = document.getElementById('custom-modal');
+      const icon = document.getElementById('modal-icon');
+      const titleEl = document.getElementById('modal-title');
+      const bodyEl = document.getElementById('modal-body');
+
+      if (!modal) return;
+
+      if (isSuccess) {
+        icon.className = "w-12 h-12 rounded-full mx-auto flex items-center justify-center text-2xl mb-4 bg-emerald-100 text-emerald-600";
+        icon.innerHTML = `<i class="fa-solid fa-trophy"></i>`;
+      } else {
+        icon.className = "w-12 h-12 rounded-full mx-auto flex items-center justify-center text-2xl mb-4 bg-rose-100 text-rose-600";
+        icon.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i>`;
+      }
+
+      titleEl.textContent = title;
+      bodyEl.textContent = body;
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    window.onload = function() {
+      generateNewQuizSet();
+      initMatchingGame();
+      initFillBlankGame();
+      initTrueFalseGame();
+      initLexiconTable();
+      renderLeaderboard();
+      updateGlobalScore();
+    };
+  </script>
+</body>
+</html>
